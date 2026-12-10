@@ -428,9 +428,29 @@ input:disabled, select:disabled, textarea:disabled { background: var(--surface-2
 .score-total { font-family: var(--font-mono); color: var(--red); }
 .upload-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
 
+.works-radio { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.works-radio h3 { margin: 0 0 4px; }
+.works-title { font-size: 20px; font-weight: 700; line-height: 1.45; margin: 0 0 6px; }
+.works-points { margin: 10px 0 14px; padding-left: 20px; display: grid; gap: 6px; }
+.works-media { margin: 0; }
+.works-media video, .ep-card video { width: 100%; aspect-ratio: 16 / 9; background: #0b1b1f; border-radius: 10px; display: block; }
+.works-media figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.works-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.works-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+.works-eps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ep-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
+.ep-card video { border-radius: 0; }
+.ep-body { padding: 14px 18px 18px; }
+.ep-body h3 { margin: 0 0 4px; font-size: 19px; line-height: 1.45; }
+.ep-who { margin: 0 0 10px; color: var(--muted); }
+.ep-label { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--sea); }
+.ep-body audio { width: 100%; margin-bottom: 10px; }
+.works-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.works-cta p { margin: 0; }
+
 @media (max-width: 960px) { .sessions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
-  .hero, .two-col, .upload-grid, .wall, .guide-layout, .sheet-layout, .what-grid, .apps-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero, .two-col, .works-radio, .works-eps, .upload-grid, .wall, .guide-layout, .sheet-layout, .what-grid, .apps-grid { grid-template-columns: minmax(0, 1fr); }
   .groups, .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guide-index { position: static; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; max-height: none; }
   .sheet-tabs { position: static; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
@@ -440,6 +460,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--surface-2
 }
 @media (max-width: 480px) {
   .sessions, .wall-fields { grid-template-columns: minmax(0, 1fr); }
+  .works-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { padding: 24px 18px 18px; }
   .panel, .plan-doc, .sheet-paper, .g-sec { padding: 16px; }
   .sheet-actions { margin: 0 -16px -16px; padding-inline: 16px; }
@@ -536,6 +557,7 @@ body { background-color: var(--bg); background-image: radial-gradient(circle at 
     <a class="brand" href="#overview"><span class="onair">ON AIR</span>山海之聲</a>
     <nav class="nav" aria-label="頁面">
       <a class="nav-tab" data-view="overview" href="#overview">總覽</a>
+      <a class="nav-tab" data-view="works" href="#works">作品與報導</a>
       <a class="nav-tab" data-view="slides" href="#slides">上課簡報</a>
       <a class="nav-tab" data-view="guide" href="#guide">學生手冊</a>
       <a class="nav-tab" data-view="sheets" href="#sheets">學習單</a>
@@ -566,6 +588,7 @@ body { background-color: var(--bg); background-image: radial-gradient(circle at 
       </div>
       <div class="hero-wave" aria-hidden="true"></div>
     </div>
+    <div class="panel works-cta"><p><b>我們上教育電台了！</b>12/30 首播，還有 12/4 錄好的兩集可以看、可以聽。</p><a class="btn btn-small" href="#works">看作品與報導</a></div>
     <div>
       <div class="section-h"><h2>五個星期五</h2><p>每次 2 節連排；前 8 節企劃與錄製，1/15 發表</p></div>
       <div class="sessions" id="sessions"></div>
@@ -575,6 +598,15 @@ body { background-color: var(--bg); background-image: radial-gradient(circle at 
     <div class="two-col">
       <div class="panel"><h3>課前準備</h3><ul class="check-list" id="prep"></ul><p class="fine">勾選只存在這台裝置。</p></div>
       <div class="panel"><h3>相關文件</h3><ul class="link-list" id="docs"></ul><p class="fine">文件與雲端資料夾要先由老師開啟共用，別人才打得開。</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-works" hidden>
+    <div class="section-h"><h2>作品與報導</h2><p>我們上電台了，也有兩組已經錄好第一集</p></div>
+    <div class="panel"><h3>教育電台訪問</h3><div class="works-radio" id="works-radio"></div><div class="works-photos" id="works-photos"></div></div>
+    <div>
+      <div class="section-h"><h2>12/4 錄好的兩集</h2><p>可以看影片、只聽聲音，也可以打開錄音腳本對照</p></div>
+      <div class="works-eps" id="works-eps"></div>
     </div>
   </section>
 

@@ -455,8 +455,39 @@
     { name: "捷徑", install: false, use: "老師把連結做成 QR Code（選用）" },
   ];
 
+  /** 作品與報導：教育電台訪問（12/5 錄、12/30 首播）、12/4 先錄好的兩集 */
+  const WORKS = {
+    radio: {
+      station: "國立教育廣播電臺", program: "《凱的非常時光》", date: "2026.12.30（115.12.30）首播",
+      url: "https://www.ner.gov.tw/Program/Episode/26120916034340228/",
+      title: "從山海田野到義大利慢食節，聽見寧埔孩子的文化自信",
+      recorded: "12/5 Tahidang 成果展當天，在臺東縣原住民文化創意產業聚落受訪",
+      points: [
+        "畢業的學姐分享：原本不太會講族語，跟著阿嬤和爸爸慢慢學會和耆老對話，還在國中的工作坊一起寫出〈Tahidang 邀請〉。",
+        "兩位五年級同學分享「山海課」：走出教室做手工飾品、訪談耆老，用雙手體驗文化。",
+        "賴奕芸老師分享：和陳祈宏（馬樂）老師合寫的〈文化書寫：山海之間的永續實踐〉獲得 2024 微笑台灣創意教案甄選國小組首獎；還有田調、科展，以及野番茄走上義大利慢食節的故事。",
+      ],
+      note: "電台節目頁 12/30 首播後才會有聲音可以聽；這裡的照片和影片是我們自己在受訪現場拍的。",
+      video: { src: "works/1205/radio-interview.mp4", poster: "works/1205/radio-interview-poster.jpg", caption: "12/5 受訪現場（約 1 分 14 秒）" },
+      photos: [
+        { src: "works/1205/radio-01.jpg", alt: "兩位五年級同學坐在沙發上，拿著教育電台麥克風接受主持人訪問" },
+        { src: "works/1205/radio-02.jpg", alt: "同學對著教育電台麥克風回答問題，主持人在旁邊聆聽" },
+        { src: "works/1205/radio-03.jpg", alt: "兩位同學和電台主持人面對面，正在訪談" },
+        { src: "works/1205/radio-04.jpg", alt: "兩位同學拿著教育電台麥克風，笑著看向主持人" },
+      ],
+    },
+    episodes: [
+      { id: "ep1", date: "12/04", group: "第 4 組", hosts: "Nakaw、Roko", guest: "阿嬤和老師", len: "14 分 55 秒",
+        title: "EP1｜認識阿美族女性的族服 losid", video: "works/1204/ep1-16x9.mp4", poster: "works/1204/ep1-poster.jpg",
+        audio: "works/1204/ep1.mp3", script: "works/1204/script-ep1-ep2.pdf#page=1", scriptLabel: "錄音腳本（PDF 第 1–8 頁）" },
+      { id: "ep2", date: "12/04", group: "第 1 組", hosts: "Kolas", guest: "曹寶玉 姨婆", len: "15 分 44 秒",
+        title: "EP2｜losid 和 radiw 是誰 paini 的呢？", video: "works/1204/ep2-16x9.mp4", poster: "works/1204/ep2-poster.jpg",
+        audio: "works/1204/ep2.mp3", script: "works/1204/script-ep1-ep2.pdf#page=9", scriptLabel: "錄音腳本（PDF 第 9–16 頁）" },
+    ],
+  };
+
   global.COURSE = {
     SITE, PADLET, LISTEN, APPS, RADIO, DRIVE, DOCS, GROUPS, SESSIONS, LESSONS, RUNDOWN, ROLES, TOPICS, RULERS, RADAR, ASKS, FOURTH_ASK, LEVELS, TABOO,
-    THREE_Q, FOLLOW_UPS, COVER_SPEC, TOOLS, SHARE_METHOD, RUBRIC, LEVEL_NAMES, VOCAB, EXAMPLES, WORKSHEETS, PREP, CONSENT_TEXT,
+    THREE_Q, FOLLOW_UPS, COVER_SPEC, TOOLS, SHARE_METHOD, RUBRIC, LEVEL_NAMES, VOCAB, EXAMPLES, WORKSHEETS, PREP, CONSENT_TEXT, WORKS,
   };
 })(window);

@@ -133,7 +133,7 @@
   }
 
   /* ---------- 路由 ---------- */
-  const VIEWS = ["overview", "slides", "guide", "sheets", "plan", "upload"];
+  const VIEWS = ["overview", "works", "slides", "guide", "sheets", "plan", "upload"];
   const route = { view: "overview", deck: 0, slide: 0, sheet: "ws1" };
 
   function parseHash() {
@@ -182,6 +182,34 @@
     $("#site-qr").innerHTML = qrSvg(C.SITE.url, "山海之聲網站 QR Code");
     $("#site-url").href = C.SITE.url;
     $("#site-url").textContent = C.SITE.url.replace(/^https:\/\//, "").replace(/\/$/, "");
+  }
+
+  /* ---------- 作品與報導 ---------- */
+  function renderWorks() {
+    const W = C.WORKS; const r = W.radio; const e = escapeHtml;
+    $("#works-radio").innerHTML = `
+      <div class="works-radio-text">
+        <p class="eyebrow">${e(r.date)}</p>
+        <h3>${e(r.station)}${e(r.program)}</h3>
+        <p class="works-title">${e(r.title)}</p>
+        <p class="fine">${e(r.recorded)}</p>
+        <ul class="works-points">${r.points.map((p) => `<li>${e(p)}</li>`).join("")}</ul>
+        <div class="row-actions"><a class="btn btn-small" href="${e(r.url)}" target="_blank" rel="noopener">打開電台節目頁</a></div>
+        <p class="fine">${e(r.note)}</p>
+      </div>
+      <figure class="works-media"><video controls playsinline preload="none" poster="${e(r.video.poster)}" src="${e(r.video.src)}"></video><figcaption>${e(r.video.caption)}</figcaption></figure>`;
+    $("#works-photos").innerHTML = r.photos.map((p) => `<a class="works-photo" href="${e(p.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${e(p.src)}" alt="${e(p.alt)}"></a>`).join("");
+    $("#works-eps").innerHTML = W.episodes.map((ep) => `<article class="ep-card" id="works-${e(ep.id)}">
+        <video controls playsinline preload="none" poster="${e(ep.poster)}" src="${e(ep.video)}"></video>
+        <div class="ep-body">
+          <p class="eyebrow">${e(ep.date)} 錄音・${e(ep.group)}・${e(ep.len)}</p>
+          <h3>${e(ep.title)}</h3>
+          <p class="ep-who">主持：${e(ep.hosts)}　來賓：${e(ep.guest)}</p>
+          <p class="ep-label">只聽聲音</p>
+          <audio controls preload="none" src="${e(ep.audio)}"></audio>
+          <div class="row-actions"><a class="btn btn-small btn-ghost" href="${e(ep.script)}" target="_blank" rel="noopener">${e(ep.scriptLabel)}</a><a class="btn btn-small btn-ghost" href="${e(ep.audio)}" download>下載音檔</a></div>
+        </div>
+      </article>`).join("");
   }
 
   /* ---------- 簡報 ---------- */
@@ -574,7 +602,7 @@
 
   /* ---------- 啟動 ---------- */
   function boot() {
-    renderOverview(); renderDeckTabs(); bindPlayer(); renderGuide(); renderSheetTabs(); bindSheets(); renderPlan(); renderUploadStatic(); bindWall();
+    renderOverview(); renderWorks(); renderDeckTabs(); bindPlayer(); renderGuide(); renderSheetTabs(); bindSheets(); renderPlan(); renderUploadStatic(); bindWall();
     window.addEventListener("hashchange", applyRoute);
     applyRoute();
     initPlatform().catch(() => { platform.ready = true; renderMode(); });
