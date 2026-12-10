@@ -82,7 +82,7 @@
     { n: 6, label: "第 6 節", title: "耆老來賓錄音日", apps: ["GarageBand", "語音備忘錄"], ws: "ws5", guide: ["voiceMemo", "airdrop"],
       todo: ["族語問候迎接長輩", "錄音前先請示", "訪談錄音 20 分鐘", "回放檢查、AirDrop 備份", "用 radiw 和 Aray 致謝"] },
     { n: 7, label: "第 7 節", title: "剪輯後製", apps: ["GarageBand"], ws: "ws6", guide: ["gbEdit", "gbTheme", "gbMusic"],
-      todo: ["回放錄音日的開頭", "匯入錄音、排好順序", "剪掉不要的地方", "用 Apple Loops 做主題曲", "主題曲放進片頭片尾", "匯出初版"] },
+      todo: ["回放錄音日的開頭", "匯入錄音、排好順序", "剪掉不要的地方", "用 Apple 樂段做主題曲", "主題曲放進片頭片尾", "匯出初版"] },
     { n: 8, label: "第 8 節", title: "封面海報｜試聽修訂｜上傳", apps: ["Pages", "照片", "GarageBand", "Google 雲端硬碟"], ws: "ws7", guide: ["cover", "gbExport", "driveUpload"],
       todo: ["做正方形封面", "做 A4 發表會海報", "交換試聽、修改", "匯出完成版", "四件成果上傳雲端"] },
     { n: 9, label: "第 9–10 節", title: "山海之聲首播發表會", apps: ["投影", "Padlet"], ws: "ws8", guide: ["padlet"],
@@ -91,7 +91,7 @@
 
   /** 一集節目的流程 */
   const RUNDOWN = [
-    { time: "00:00", len: "15 秒", seg: "片頭音樂", who: "製作人", tip: "放自己用 Apple Loops 做的主題曲" },
+    { time: "00:00", len: "15 秒", seg: "片頭音樂", who: "製作人", tip: "放自己用 Apple 樂段做的主題曲" },
     { time: "00:15", len: "1 分鐘", seg: "開場", who: "主持人", tip: "Nga'ay ho! 節目名稱、自我介紹、這一集想知道什麼" },
     { time: "01:15", len: "3 分鐘", seg: "山海小知識", who: "主持人＋研究員", tip: "3 則資料卡，每則說「根據誰、哪一年」" },
     { time: "04:15", len: "6–8 分鐘", seg: "來賓訪談", who: "主持人＋耆老", tip: "介紹長輩，用訪談小卡提問、追問" },
@@ -141,6 +141,7 @@
 
   /**
    * iPad 圖文教學：每一步 = 一句話 + 一張示意圖（mock.js 的畫面代號與要點的位置）
+   * GarageBand、iMovie、Pages、照片的按鈕名稱照 Apple 繁中使用手冊（GarageBand 2.3.20、iMovie 3.0.6、Pages 16.0；2026-12 查證）
    */
   const TOOLS = {
     freeform: { app: "無邊記", tone: "blue", title: "在無邊記選主題", when: "11/27 第 1 節", steps: [
@@ -165,10 +166,10 @@
       { t: "打開 Pages，點老師 AirDrop 給你的「節目腳本範本」。", m: ["pages-files", "doc"] },
       { t: "點表格的格子就能打字：時間、段落、誰說、內容。", m: ["pages-table", "cell"] },
       { t: "有 Apple 帳號的組別，點右上角「協作」邀請同組一起寫。沒有帳號就輪流打字。", m: ["pages-table", "collab"] },
-      { t: "寫完點「⋯」→「匯出」→「PDF」，存到檔案。", m: ["pages-export", "pdf"] },
+      { t: "寫完點「動作選單」→「輸出」→「PDF」，存到檔案。", m: ["pages-export", "pdf"] },
     ] },
     pagesCard: { app: "Pages", tone: "orange", title: "做耆老邀請卡", when: "11/27 第 2 節", steps: [
-      { t: "Pages 點「選擇模板」，找「卡片」或「傳單與海報」。", m: ["pages-templates", "card"] },
+      { t: "Pages 點「選擇樣板」，找「卡片」或「傳單與海報」。", m: ["pages-templates", "card"] },
       { t: "點照片右下角的「＋」，換成你們自己拍的部落照片。", m: ["pages-card", "photo"] },
       { t: "點文字改成五件事：節目名稱、日期時間地點、錄音做什麼用、在哪裡播放、資料怎麼保存。", m: ["pages-card", "text"] },
     ] },
@@ -188,10 +189,10 @@
     gbNew: { app: "GarageBand", tone: "dark", title: "GarageBand 開一個新節目", when: "12/11 第 5 節", warn: "第 3 步一定要做！沒打開「自動」，錄到 16 秒就會停。", steps: [
       { t: "打開 GarageBand，左右滑找到「錄音機」，點下面的「語音」。", m: ["gb-browser", "voice"] },
       { t: "點上面的「節拍器」按鈕，讓它變灰色（關掉）。", m: ["gb-tracks", "metro"] },
-      { t: "點右上角的「＋」→「樂段 A」→ 打開「自動」。", m: ["gb-section", "auto"] },
+      { t: "點尺標最右邊的「歌曲段落」按鈕（＋）→「樂段 A」旁的「檢閱器」→ 打開「自動」。", m: ["gb-section", "auto"] },
       { t: "按紅色圓形「錄音」鍵開始說話，說完按「停止」。", m: ["gb-tracks", "rec"] },
-      { t: "按「播放」聽聽看，點「軌道」按鈕就能看到聲波。", m: ["gb-tracks", "play"] },
-      { t: "點「我的樂曲」，長按這首 →「重新命名」→ 第X組_節目名_日期。", m: ["gb-songs", "rename"] },
+      { t: "按「播放」聽聽看，點「音軌」按鈕就能看到聲波。", m: ["gb-tracks", "play"] },
+      { t: "點「我的歌曲」，長按這首 →「重新命名」→ 第X組_節目名_日期。", m: ["gb-songs", "rename"] },
     ] },
     voiceMemo: { app: "語音備忘錄", tone: "dark", title: "第二台 iPad 備份錄音", when: "12/11 第 6 節", steps: [
       { t: "另一台 iPad 打開「語音備忘錄」，和 GarageBand 一起按紅色錄音鍵。", m: ["vm", "rec"] },
@@ -203,42 +204,88 @@
       { t: "點「AirDrop」，再點老師的 iPad。老師按「接受」就傳好了。", m: ["share-sheet", "airdrop"] },
     ] },
     gbEdit: { app: "GarageBand", tone: "dark", title: "GarageBand 剪輯", when: "01/08 第 7 節", steps: [
-      { t: "點右上角的「迴圈」按鈕 →「檔案」分頁 →「從『檔案』App 瀏覽項目」，選語音備忘錄的錄音。", m: ["gb-loops", "files"] },
-      { t: "按住錄音，拖到一條空白軌道上。", m: ["gb-tracks", "drag"] },
+      { t: "點右上角的「循環樂段瀏覽器」按鈕 →「檔案」→「從檔案 App 瀏覽項目」，選語音備忘錄的錄音。", m: ["gb-loops", "files"] },
+      { t: "按住錄音，拖到一條空白音軌上。", m: ["gb-tracks", "drag"] },
       { t: "點一下聲波，選「分割」，把剪刀拖到要剪的地方，往下滑剪開。", m: ["gb-split", "split"] },
       { t: "點不要的那一段，選「刪除」。長輩說不公開的段落一定要刪。", m: ["gb-split", "delete"] },
       { t: "拖聲波的左右邊緣，修掉開頭和結尾的空白；按住拖曳可以換順序。", m: ["gb-tracks", "edge"] },
     ] },
-    gbTheme: { app: "GarageBand", tone: "dark", title: "用 Apple Loops 做主題曲", when: "01/08 第 7 節", warn: "Apple Loops 是 GarageBand 內建的音樂，可以放進自己做的作品。網路上下載的歌不能用。", steps: [
-      { t: "開一首新的樂曲（跟開新節目一樣選「錄音機」），改名「第X組_主題曲」。點右上角「迴圈」→「Apple Loops」。", m: ["gb-loops", "apple"] },
+    gbTheme: { app: "GarageBand", tone: "dark", title: "用 Apple 樂段做主題曲", when: "01/08 第 7 節", warn: "Apple 樂段（Apple Loops）是 GarageBand 內建的音樂，可以放進自己做的作品。網路上下載的歌不能用。", steps: [
+      { t: "開一首新的樂曲（跟開新節目一樣選「錄音機」），改名「第X組_主題曲」。點右上角「循環樂段瀏覽器」→「Apple 樂段」。", m: ["gb-loops", "apple"] },
       { t: "用「樂器」找鼓、貝斯、鋼琴或吉他；用「描述」挑「開心」「輕鬆」。點一下就能試聽。", m: ["gb-loopbrowse", "filter"] },
-      { t: "挑三層：節奏（鼓）＋低音（貝斯）＋旋律（鋼琴或吉他）。各拖到一條空白軌道，都從第 1 小節開始。", m: ["gb-layers", "stack"] },
-      { t: "點一下片段 →「迴圈」，讓它一直重複；長度拉到 8 小節（大約 15 秒）。", m: ["gb-split", "loopitem"] },
-      { t: "再加一條「錄音機」軌道，全組一起喊：「Nga'ay ho! 這裡是山海之聲！」", m: ["gb-layers", "shout"] },
+      { t: "挑三層：節奏（鼓）＋低音（貝斯）＋旋律（鋼琴或吉他）。各拖到一條空白音軌，都從第 1 小節開始。", m: ["gb-layers", "stack"] },
+      { t: "點一下片段，再點一下 →「循環播放」，讓它一直重複；長度拉到 8 小節（大約 15 秒）。", m: ["gb-split", "loopitem"] },
+      { t: "再加一條「錄音機」音軌，全組一起喊：「Nga'ay ho! 這裡是山海之聲！」", m: ["gb-layers", "shout"] },
       { t: "點「設定」→ 打開「淡出」，結尾就會自己變小聲。", m: ["gb-settings", "fade"] },
-      { t: "「我的樂曲」→ 長按主題曲 →「分享」→「歌曲」→ 儲存到「檔案」。", m: ["gb-share", "song"] },
+      { t: "「我的歌曲」→ 長按主題曲 →「分享」→「歌曲」→ 儲存到「檔案」。", m: ["gb-share", "song"] },
     ] },
     gbMusic: { app: "GarageBand", tone: "dark", title: "放進主題曲、調音量", when: "01/08 第 7 節", steps: [
-      { t: "回到節目，點「迴圈」→「檔案」，找到「第X組_主題曲」，拖到節目最前面；片尾再拖一次。", m: ["gb-loops", "files"] },
+      { t: "回到節目，點「循環樂段瀏覽器」→「檔案」，找到「第X組_主題曲」，拖到節目最前面；片尾再拖一次。", m: ["gb-loops", "files"] },
       { t: "片頭、片尾各 10–15 秒。用同學唱的 radiw 之前，要先問可不可以公開。", m: ["gb-tracks", "music"] },
-      { t: "把軌道左邊往右拉，出現音量條。說話要比音樂大聲。", m: ["gb-mixer", "vol"] },
+      { t: "把音軌左邊的圖示往右拉，出現「音量」滑桿。說話要比音樂大聲。", m: ["gb-mixer", "vol"] },
     ] },
     gbExport: { app: "GarageBand", tone: "dark", title: "匯出完成版", when: "01/08 第 8 節", steps: [
-      { t: "點「我的樂曲」，長按你們這一集 →「分享」。", m: ["gb-songs", "share"] },
+      { t: "點「我的歌曲」，長按你們這一集 →「分享」。", m: ["gb-songs", "share"] },
       { t: "選「歌曲」，品質選「高品質」，再按「分享」。", m: ["gb-share", "song"] },
       { t: "選「儲存到檔案」→「Google 雲端硬碟」→ 自己組的資料夾。檔名：第X組_節目名稱_完成版。", m: ["files-save", "drive"] },
     ] },
     cover: { app: "封面", tone: "orange", title: "做一張正方形封面", when: "01/08 第 8 節", steps: [
-      { t: "Pages 開空白文件 →「⋯」→「文件設定」→ 紙張大小選「自訂」，寬和高打一樣的數字。（也可以用無邊記排版）", m: ["pages-setup", "size"] },
+      { t: "Pages 開空白文件 →「動作選單」→「文件選項」→「文件設定」→ 選「自訂大小」，寬和高打一樣的數字。（也可以用無邊記排版）", m: ["pages-setup", "size"] },
       { t: "放上：大大的節目名稱、一個族語詞、組別、你們自己拍的照片。", m: ["cover-design", "title"] },
       { t: "做好後截圖：同時按頂端按鈕和音量鍵。", m: ["ipad-buttons", "top"] },
-      { t: "到「照片」→「編輯」→「裁切」→ 比例選「正方形」→ 完成。", m: ["photos-crop", "square"] },
+      { t: "到「照片」→「編輯」→「裁切」→「顯示比例」→「正方形」→「完成」。", m: ["photos-crop", "square"] },
     ] },
     driveUpload: { app: "Google 雲端硬碟", tone: "white", title: "把成果上傳到雲端", when: "01/08 第 8 節", steps: [
       { t: "打開「Google 雲端硬碟」App，登入學校的 Google 帳號。", m: ["drive", "account"] },
       { t: "點「共用」，找到「P3-03 山海之聲 Podcast 成果」，進入自己組的資料夾。", m: ["drive", "folder"] },
       { t: "按右下角的「＋」→「上傳」→ 選檔案。", m: ["drive-menu", "upload"] },
       { t: "上傳四件：完成版音檔、封面、腳本 PDF、海報 PDF。看到檔名就成功了。", m: ["drive-files", "files"] },
+    ] },
+    /* ===== 錄完之後（iPad 後製） ===== */
+    gbCut: { app: "GarageBand", tone: "dark", title: "剪頭尾、剪停頓、刪講錯", when: "錄完之後・第一段", warn: "長輩說「這段不要放」的地方一定剪掉；只剪停頓和講錯，不把長輩的話剪到意思改變。", steps: [
+      { t: "「我的歌曲」→ 按住錄音 →「複製」留一份備份。複製的那首改名：第X組_EP1_剪輯。", m: ["gb-songs", "duplicate"] },
+      { t: "錄音是別的檔案：「循環樂段瀏覽器」→「檔案」→「從檔案 App 瀏覽項目」，拖到音軌上。", m: ["gb-loops", "files"] },
+      { t: "關掉「節拍器」。兩指在音軌上張開，把聲波放大。", m: ["gb-tracks", "metro"] },
+      { t: "修頭尾：點聲波，拖左右邊緣往內縮。", m: ["gb-tracks", "edge"] },
+      { t: "點聲波再點一下 →「分割」→ 剪刀拖到沒有聲音的地方，往下拖剪開。", m: ["gb-split", "split"] },
+      { t: "點不要的那段 →「刪除」，把後面那段往左接上。剪錯按「還原」。", m: ["gb-split", "delete"] },
+    ] },
+    gbMix: { app: "GarageBand", tone: "dark", title: "片頭片尾音樂、音量、匯出", when: "錄完之後・第一段", warn: "片頭片尾只用全組的主題曲或 Apple 樂段；網路上下載的歌不能用。", steps: [
+      { t: "先空出片頭：點音軌空白處 →「全選」，把說話片段一起往右拖約 10 秒。", m: ["gb-tracks", "drag"] },
+      { t: "「循環樂段瀏覽器」→「檔案」找主題曲，或在「Apple 樂段」挑內建音樂，拖到說話下面。", m: ["gb-loops", "apple"] },
+      { t: "片尾再放一次。點「設定」→ 打開「淡出」，結尾慢慢變小聲。", m: ["gb-settings", "fade"] },
+      { t: "音軌左邊的圖示往右拖，出現「音量」：音樂拉小，說話一定聽得清楚。", m: ["gb-mixer", "vol"] },
+      { t: "「我的歌曲」→ 按住這一集 →「分享」→「歌曲」，選高品質 →「分享」。", m: ["gb-share", "quality"] },
+      { t: "「儲存到檔案」→ 自己組的資料夾。檔名：第X組_EP1_聲音完成版。", m: ["files-save", "folder"] },
+    ] },
+    imEdit: { app: "iMovie", tone: "dark", title: "開計畫案、剪掉不要的地方", when: "錄完之後・第二段", warn: "路線 A 照第一段的剪輯清單剪，影片和音檔的內容才會一樣。", steps: [
+      { t: "iMovie 點「開始新計畫案」→「影片」，選影片，再點「製作影片」。", m: ["im-start", "new"] },
+      { t: "點「計畫案設定」→ 關掉「主題音樂」，才不會自己冒出配樂。", m: ["im-settings", "music"] },
+      { t: "白色直線（播放頭）停在要剪的地方 → 點片段 →「動作」→「分割」。", m: ["im-edit", "split"] },
+      { t: "點不要的片段 →「刪除」；拖黃色控點修頭尾。剪錯按「還原」。", m: ["im-edit", "delete"] },
+    ] },
+    imCam: { app: "iMovie", tone: "dark", title: "換鏡頭：特寫和雙人畫面", when: "錄完之後・第二段", warn: "不要放大太多，畫面會變模糊。大約 4–8 秒換一次鏡頭。", steps: [
+      { t: "一台攝影機：每段「分割」開 → 點「縮放控制」→ 兩指放大，讓說話的人在中間。", m: ["im-zoom", "zoom"] },
+      { t: "兩台攝影機：播放頭停在要換的地方 →「加入媒體」→「影片」，選特寫的那一小段。", m: ["im-edit", "add"] },
+      { t: "「更多」→「旁跳鏡頭」。再點它 →「音訊」→「靜音」，才不會有兩個聲音。", m: ["im-cutaway", "cutaway"] },
+    ] },
+    imTitle: { app: "iMovie", tone: "dark", title: "標題和字幕，不擋住臉", when: "錄完之後・第二段", warn: "族語句、聽不清楚的句子先不上字幕，寫進待確認清單，確認後再加。", steps: [
+      { t: "開頭金句：點那一段 →「動作」→「複製」，拖到最前面。", m: ["im-edit", "action"] },
+      { t: "字幕：一句話「分割」成一段 → 點它 →「標題」→「樣式」→「字幕條」。", m: ["im-title", "style"] },
+      { t: "點範例字 →「編輯」打字，一行 14 字以內。「更多」→ 打開「完整剪輯片段持續時間」。", m: ["im-title", "full"] },
+      { t: "每加一句就播放：字不能碰到眼睛、鼻子、嘴巴。", m: ["im-face", "text"] },
+    ] },
+    imExport: { app: "iMovie＋照片", tone: "dark", title: "匯出橫式、裁出直式", when: "錄完之後・第二段", warn: "裁切框整支影片都在同一個位置，不會跟著人移動，所以每一段的人都要在正中間。", steps: [
+      { t: "回到「計畫案」→「分享」→「儲存」→「選項」→ 解析度 1080p →「儲存影片」。", m: ["im-share", "res"] },
+      { t: "直式精華版：另開計畫案放 30–60 秒，人和字都放正中間，用最高解析度存到「照片」。", m: ["im-zoom", "center"] },
+      { t: "「照片」點這支影片 →「更多」→「複製」，留一份橫式。", m: ["photos-more", "dup"] },
+      { t: "點複製的那支 →「編輯」→「裁切」→「顯示比例」→ 9:16，拖到臉和字都在框裡 →「完成」。", m: ["photos-crop916", "ratio"] },
+    ] },
+    pagesFlyer: { app: "Pages", tone: "orange", title: "一頁節目介紹單", when: "錄完之後・第三段", warn: "只寫長輩同意的稱呼，不寫全名、電話、住址；照片要自己拍，畫面裡的人都同意。", steps: [
+      { t: "Pages「選擇樣板」→「基本」→「空白佈局」。不要選「空白」。", m: ["pages-layout", "blank"] },
+      { t: "「插入媒體」→「選擇照片或影片」。拖照片的四個角調大小，才不會變形。", m: ["pages-flyer", "media"] },
+      { t: "「形狀」→「基本」→「文字」放文字框；選字 →「格式」改大小、字體、顏色。", m: ["pages-flyer", "shape"] },
+      { t: "「動作選單」→「輸出」→「PDF」或「影像」→ 存到組別資料夾。", m: ["pages-out", "pdf"] },
     ] },
   };
 
@@ -397,6 +444,7 @@
     { name: "Pages", install: true, use: "腳本、邀請卡、封面、海報、匯出 PDF" },
     { name: "GarageBand", install: true, use: "錄音、剪輯、配樂、匯出節目" },
     { name: "Google 雲端硬碟", install: true, use: "上傳成果、分享連結" },
+    { name: "iMovie", install: true, use: "錄完之後：剪影片、加標題和字幕（橫式，再用照片裁成直式）" },
     { name: "Padlet", install: true, use: "資料牆、發表會回饋（也可用 Safari 開）" },
     { name: "無邊記", install: false, use: "選題風暴（iPadOS 16.2 以上）" },
     { name: "備忘錄", install: false, use: "企劃清單、資料卡、掃描書頁" },

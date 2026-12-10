@@ -60,21 +60,20 @@
     return `<path d="${d}" stroke="${color}" stroke-width="1.6"/>`;
   };
 
-  /* ---------- GarageBand 共用：控制列與軌道 ---------- */
+  /* ---------- GarageBand 共用：控制列與音軌（按鈕名稱照 Apple 繁中使用手冊） ---------- */
   function gbControl() {
     let svg = R(12, 12, 456, 36, "#2a2a2d", 12) + R(12, 30, 456, 18, "#2a2a2d", 0);
     const a = {};
     const add = (id, x, label, o = {}) => { const p = pill(x, 19, label, { fill: o.fill || "#3a3a3e", color: o.color || "#f2f2f2", w: o.w }); svg += p.svg; a[id] = [p.cx, p.cy, Math.max(14, p.w / 2 + 2)]; return p.w; };
     let x = 20;
-    x += add("songs", x, "我的樂曲") + 5;
-    x += add("tracks", x, "軌道") + 5;
-    add("mixer", x, "混音");
+    x += add("songs", x, "我的歌曲") + 5;
+    add("tracks", x, "音軌");
     svg += C(212, 30, 11, "#3a3a3e") + `<path d="M207 25 L207 35 L203 30 Z M213 25 L213 35 L209 30 Z" fill="#f2f2f2"/>`;
     svg += C(240, 30, 11, "#3a3a3e") + `<path d="M236 24 L246 30 L236 36 Z" fill="#f2f2f2"/>`; a.play = [240, 30, 14];
     svg += C(268, 30, 11, "#3a3a3e") + C(268, 30, 6, "#ff3b30"); a.rec = [268, 30, 14];
-    x = 312;
+    x = 290;
     x += add("metro", x, "節拍器") + 5;
-    x += add("loops", x, "迴圈") + 5;
+    x += add("loops", x, "循環樂段") + 5;
     add("settings", x, "設定");
     return { svg, a };
   }
@@ -89,7 +88,7 @@
     const rows = [["語音", "#2bb3a3"], ["", ""], ["音樂", "#7a6cf2"]];
     rows.forEach(([name, color], i) => {
       const y = 68 + i * 70;
-      svg += R(12, y, 82, 64, "#2c2c30", 0) + T(20, y + 20, name || "（空白軌道）", { size: 10, fill: "#d8d8dc" });
+      svg += R(12, y, 82, 64, "#2c2c30", 0) + T(20, y + 20, name || "（空白音軌）", { size: 10, fill: "#d8d8dc" });
       if (name) svg += C(30, y + 42, 9, "#3a3a3e") + T(30, y + 46, "♪", { size: 10, fill: "#f2f2f2", anchor: "middle" });
       svg += R(96, y, 372, 64, i % 2 ? "#202024" : "#232327", 0);
     });
@@ -101,6 +100,37 @@
     a.music = [135, 240, 20];
     a.drag = [260, 170, 22];
     return { svg: c.svg + svg, a };
+  }
+
+  /* ---------- iMovie 共用：檢視器、時間列、檢閱器 ---------- */
+  function person(x, y, r, body, hat) {
+    return C(x, y, r, "#e0b48a") + R(x - r * 1.6, y + r * 1.1, r * 3.2, r * 2.6, body, r) + (hat ? R(x - r * 1.1, y - r * 1.45, r * 2.2, r * 0.6, hat, 3) : "");
+  }
+  function imBase(o = {}) {
+    let svg = R(12, 12, 456, 36, "#1c1c1e", 12) + R(12, 30, 456, 18, "#1c1c1e", 0) + R(12, 48, 456, 280, "#111", 0) + R(12, 316, 456, 12, "#111", 12);
+    const a = {};
+    const done = pill(20, 19, "完成", { fill: "#333", color: "#ffd60a" }); svg += done.svg; a.done = [done.cx, done.cy, 18];
+    svg += T(240, 35, "第X組 EP1", { anchor: "middle", fill: "#f2f2f2", weight: 700, size: 12 });
+    svg += R(110, 54, 260, 146, "#2a3b3f", 4) + R(110, 168, 260, 32, "#3c4f3a", 0);
+    svg += o.viewer || (person(196, 112, 13, "#2bb3a3") + person(290, 108, 15, "#8a5a44", "#d9412b"));
+    const add = pill(20, 205, "＋ 加入媒體", { fill: "#333", color: "#f2f2f2" }); svg += add.svg; a.add = [add.cx, add.cy, Math.max(14, add.w / 2 + 2)];
+    svg += C(240, 216, 10, "#333") + `<path d="M236 210 L246 216 L236 222 Z" fill="#f2f2f2"/>`; a.play = [240, 216, 14];
+    const undo = pill(343, 205, "還原", { fill: "#333", color: "#f2f2f2" }); svg += undo.svg; a.undo = [undo.cx, undo.cy, 18];
+    const set = pill(387, 205, "計畫案設定", { fill: "#333", color: "#f2f2f2", w: 74 }); svg += set.svg; a.settings = [set.cx, set.cy, 38];
+    [[20, 110, "#3d5a80"], [134, 150, "#4a6fa5"], [288, 170, "#3d5a80"]].forEach(([x, w, c]) => { svg += R(x, 234, w, 40, c, 4); for (let k = x + 6; k < x + w - 20; k += 34) svg += R(k, 238, 28, 18, "rgba(255,255,255,.18)", 2); });
+    if (!o.noSelect) {
+      svg += `<rect x="134" y="234" width="150" height="40" rx="4" fill="none" stroke="#ffd60a" stroke-width="3"/>` + R(131, 234, 7, 40, "#ffd60a", 2) + R(280, 234, 7, 40, "#ffd60a", 2);
+      a.handle = [283, 254, 14];
+    }
+    svg += L(240, 226, 240, 282, "#fff", 2.5); a.playhead = [240, 254, 14];
+    if (!o.noInspector) {
+      svg += R(12, 284, 456, 44, "#1f1f22", 0) + R(12, 316, 456, 12, "#1f1f22", 12);
+      let x = 24;
+      [["action", "動作"], ["speed", "速度"], ["audio", "音訊"], ["title", "標題"], ["filter", "濾鏡"]].forEach(([id, label]) => { const p = pill(x, 294, label, { fill: "#333", color: "#f2f2f2" }); svg += p.svg; a[id] = [p.cx, p.cy, 18]; x += p.w + 10; });
+      a.split = a.action;
+      const del = pill(410, 294, "刪除", { fill: "#333", color: "#ff6b5e" }); svg += del.svg; a.delete = [del.cx, del.cy, 18];
+    }
+    return { svg, a };
   }
 
   /* ---------- 各畫面 ---------- */
@@ -161,7 +191,7 @@
       return { svg: b.svg + svg + s.svg, a: { ...b.anchors, frame: [244, 170, 60], save: [s.cx, s.cy, 22] } };
     },
     "pages-files": () => {
-      const b = bar("Pages", { right: [["template", "選擇模板", "#f28c13"]] });
+      const b = bar("Pages", { right: [["template", "選擇樣板", "#f28c13"]] });
       let svg = T(32, 74, "最近項目", { size: 14, weight: 700 });
       [["節目腳本範本", "#fff"], ["邀請卡範本", "#fff"], ["四健會報告", "#fff"]].forEach(([n], i) => {
         svg += R(32 + i * 140, 86, 96, 124, "#ffffff", 4, "#d9d9d9");
@@ -171,7 +201,7 @@
       return { svg: b.svg + svg, a: { ...b.anchors, doc: [80, 150, 52] } };
     },
     "pages-table": () => {
-      const b = bar("", { left: [["docs", "文件"]], right: [["collab", "協作"], ["format", "格式"], ["more", "⋯"]] });
+      const b = bar("", { left: [["docs", "文件"], ["actions", "動作選單"]], right: [["collab", "協作"], ["format", "格式"], ["more", "⋯"]] });
       let svg = R(60, 56, 360, 270, "#fff", 2, "#e2e2e2") + T(80, 84, "《kamamit 的酸甜》節目腳本", { size: 14, weight: 700 });
       const cols = [["時間", 60], ["段落", 80], ["誰說", 80], ["內容", 100]];
       const rows = [["00:00", "片頭音樂", "製作人", "音樂"], ["00:15", "開場", "主持人", "Nga'ay ho!…"], ["01:15", "山海小知識", "研究員", ""], ["04:15", "來賓訪談", "耆老", ""]];
@@ -183,14 +213,14 @@
     },
     "pages-export": () => {
       const base = SCENES["pages-table"]();
-      let svg = R(296, 52, 166, 150, "#fff", 12, "#d6d6d6");
-      ["匯出", "傳送拷貝", "列印", "文件設定"].forEach((t, i) => { svg += T(312, 76 + i * 30, t, { size: 12, weight: i === 0 ? 700 : 400 }); });
-      svg += R(176, 60, 112, 126, "#fff", 12, "#d6d6d6");
-      ["PDF", "Word", "EPUB", "RTF"].forEach((t, i) => { svg += T(192, 84 + i * 28, t, { size: 12, weight: i === 0 ? 700 : 400 }); });
-      return { svg: base.svg + svg, a: { ...base.a, export: [330, 72, 24], pdf: [206, 80, 22] } };
+      let svg = R(20, 52, 140, 136, "#fff", 12, "#d6d6d6");
+      ["輸出", "傳送拷貝", "列印", "文件選項"].forEach((t, i) => { svg += T(36, 78 + i * 30, t, { size: 12, weight: i === 0 ? 700 : 400 }); });
+      svg += R(166, 58, 116, 130, "#fff", 12, "#d6d6d6");
+      ["PDF", "Word", "EPUB", "影像"].forEach((t, i) => { svg += T(182, 84 + i * 28, t, { size: 12, weight: i === 0 ? 700 : 400 }); });
+      return { svg: base.svg + svg, a: { ...base.a, export: [52, 74, 24], pdf: [196, 80, 22] } };
     },
     "pages-templates": () => {
-      const b = bar("選擇模板", { left: [["cancel", "取消"]] });
+      const b = bar("選擇樣板", { left: [["cancel", "取消"]] });
       let svg = R(12, 48, 130, 280, "#f6f6f7", 0) + R(12, 316, 130, 12, "#f6f6f7", 12);
       const cats = ["基本", "報告", "書籍", "信函", "卡片", "傳單與海報"];
       cats.forEach((c, i) => { svg += T(26, 76 + i * 34, c, { size: 12, weight: c === "卡片" ? 700 : 400, fill: c === "卡片" ? "#d9730d" : "#1d2327" }); });
@@ -206,10 +236,10 @@
       return { svg: b.svg + svg, a: { ...b.anchors, photo: [330, 180, 16], text: [240, 256, 60] } };
     },
     "pages-setup": () => {
-      const b = bar("", { left: [["docs", "文件"]], right: [["more", "⋯"]] });
+      const b = bar("", { left: [["docs", "文件"], ["actions", "動作選單"]], right: [["more", "⋯"]] });
       let svg = R(60, 60, 200, 200, "#fff", 2, "#dcdcdc") + T(160, 166, "（空白正方形）", { size: 11, anchor: "middle", fill: "#999" });
       svg += R(286, 56, 176, 206, "#fff", 12, "#d6d6d6") + T(300, 80, "文件設定", { size: 13, weight: 700 });
-      svg += T(300, 110, "紙張大小", { size: 11, fill: "#666" }) + R(300, 118, 148, 26, "#fde7c8", 6) + T(310, 136, "自訂", { size: 12, weight: 700 });
+      svg += T(300, 110, "紙張大小", { size: 11, fill: "#666" }) + R(300, 118, 148, 26, "#fde7c8", 6) + T(310, 136, "自訂大小", { size: 12, weight: 700 });
       svg += T(300, 168, "寬度", { size: 11, fill: "#666" }) + R(340, 156, 100, 22, "#f3f3f3", 5) + T(350, 172, "20 公分", { size: 11 });
       svg += T(300, 202, "高度", { size: 11, fill: "#666" }) + R(340, 190, 100, 22, "#f3f3f3", 5) + T(350, 206, "20 公分", { size: 11 });
       return { svg: b.svg + svg, a: { ...b.anchors, size: [374, 131, 30] } };
@@ -232,7 +262,7 @@
       return { svg, a: { top: [133, 66, 20], vol: [343, 66, 24] }, noFrame: true };
     },
     "photos-crop": () => {
-      const b = bar("編輯", { bg: "#111", fg: "#fff", btnFill: "#333", left: [["cancel", "取消"]], right: [["done", "完成", "#f2b705"]] });
+      const b = bar("編輯", { bg: "#111", fg: "#fff", btnFill: "#333", left: [["cancel", "取消"]], right: [["aspect", "顯示比例"], ["done", "完成", "#f2b705"]] });
       let svg = R(12, 48, 456, 280, "#000", 0) + R(12, 316, 456, 12, "#000", 12);
       svg += R(110, 64, 260, 190, "#0a5560", 2) + R(150, 64, 180, 180, "none", 0, "#fff");
       svg += `<rect x="150" y="64" width="180" height="180" fill="none" stroke="#fff" stroke-width="3"/>`;
@@ -279,7 +309,7 @@
       return { svg: base.svg + svg + p.svg, a: { title: [240, 87, 40], color: [180, 252, 52], publish: [p.cx, p.cy, 22] } };
     },
     "gb-browser": () => {
-      const b = bar("音源", { bg: "#2a2a2d", fg: "#f2f2f2", btnFill: "#3a3a3e", left: [["songs", "我的樂曲"]] });
+      const b = bar("音源", { bg: "#2a2a2d", fg: "#f2f2f2", btnFill: "#3a3a3e", left: [["songs", "我的歌曲"]] });
       let svg = R(12, 48, 456, 280, "#1c1c1e", 0) + R(12, 316, 456, 12, "#1c1c1e", 12);
       const cards = [["鍵盤", "#3d3d42"], ["鼓組", "#3d3d42"], ["錄音機", "#2bb3a3"], ["擴大器", "#3d3d42"]];
       cards.forEach(([n, c], i) => { const x = 28 + i * 110; svg += R(x, 84, 96, 130, c, 10) + C(x + 48, 130, 22, "rgba(255,255,255,0.18)") + T(x + 48, 196, n, { size: 13, anchor: "middle", fill: "#fff", weight: 700 }); });
@@ -291,8 +321,8 @@
     "gb-tracks": () => { const t = gbTracks(); return { svg: t.svg, a: t.a }; },
     "gb-section": () => {
       const t = gbTracks();
-      let svg = R(300, 64, 160, 150, "#f2f2f4", 12) + T(316, 88, "樂段", { size: 13, weight: 700 });
-      svg += T(316, 116, "樂段 A", { size: 12 }) + T(316, 146, "手動：8 小節", { size: 11, fill: "#888" });
+      let svg = R(300, 64, 160, 150, "#f2f2f4", 12) + T(316, 88, "歌曲段落", { size: 13, weight: 700 });
+      svg += T(316, 116, "樂段 A", { size: 12 }) + T(444, 116, "檢閱器 ›", { size: 10, fill: "#0a84ff", anchor: "end" }) + T(316, 146, "手動：8 小節", { size: 11, fill: "#888" });
       svg += T(316, 180, "自動", { size: 13, weight: 700 }) + R(396, 166, 44, 24, "#34c759", 12) + C(428, 178, 10, "#fff");
       return { svg: t.svg + svg, a: { ...t.a, auto: [418, 178, 22] } };
     },
@@ -300,20 +330,20 @@
       const t = gbTracks({ selected: true });
       let svg = L(250, 70, 250, 130, "#ffd60a", 2) + T(250, 146, "✂", { size: 14, anchor: "middle", fill: "#ffd60a" });
       svg += R(110, 150, 300, 30, "#111", 8);
-      const items = ["剪下", "拷貝", "刪除", "迴圈", "分割", "重新命名"];
+      const items = ["剪下", "拷貝", "刪除", "循環播放", "分割", "重新命名"];
       const a = {};
-      items.forEach((it, i) => { const x = 116 + i * 48; svg += T(x + 20, 170, it, { size: 11, fill: "#fff", anchor: "middle" }); if (it === "分割") a.split = [x + 20, 165, 18]; if (it === "刪除") a.delete = [x + 20, 165, 18]; if (it === "迴圈") a.loopitem = [x + 20, 165, 18]; });
+      items.forEach((it, i) => { const x = 116 + i * 48; svg += T(x + 20, 170, it, { size: 11, fill: "#fff", anchor: "middle" }); if (it === "分割") a.split = [x + 20, 165, 18]; if (it === "刪除") a.delete = [x + 20, 165, 18]; if (it === "循環播放") a.loopitem = [x + 20, 165, 18]; });
       return { svg: t.svg + svg, a: { ...t.a, ...a } };
     },
     "gb-loops": () => {
       const t = gbTracks();
       let svg = R(270, 48, 198, 280, "#f2f2f4", 0) + R(270, 316, 198, 12, "#f2f2f4", 12);
-      const tabs = [["apple", "Apple Loops"], ["audio", "音訊"], ["files", "檔案"]];
+      const tabs = [["apple", "Apple 樂段"], ["audio", "音訊"], ["files", "檔案"]];
       const a = {};
       let x = 278;
       tabs.forEach(([id, label]) => { const p = pill(x, 58, label, { fill: id === "files" ? "#ffd60a" : "#e2e2e6", color: "#111", size: 10 }); svg += p.svg; a[id] = [p.cx, p.cy, Math.max(14, p.w / 2)]; x += p.w + 4; });
       ["第2組_耆老訪談_備份", "第2組_開場", "第2組_小知識"].forEach((n, i) => { svg += R(280, 92 + i * 36, 178, 30, "#fff", 6) + T(290, 111 + i * 36, n, { size: 10 }); });
-      svg += R(280, 214, 178, 30, "#d9e8ff", 6) + T(369, 233, "從「檔案」App 瀏覽項目", { size: 10, anchor: "middle", fill: "#1a4fbf" });
+      svg += R(280, 214, 178, 30, "#d9e8ff", 6) + T(369, 233, "從檔案 App 瀏覽項目", { size: 10, anchor: "middle", fill: "#1a4fbf" });
       return { svg: t.svg + svg, a: { ...t.a, ...a } };
     },
     "gb-loopbrowse": () => {
@@ -374,17 +404,16 @@
       ["第2組_kamamit的酸甜", "練習", "四健會"].forEach((n, i) => { svg += R(36 + i * 140, 70, 110, 110, i === 0 ? "#2bb3a3" : "#cfd3da", 12) + T(36 + i * 140, 198, n, { size: 10 }); });
       svg += R(150, 96, 150, 160, "#fff", 12, "#d6d6d6");
       const a = {};
-      ["分享", "重新命名", "複製", "刪除"].forEach((t, i) => { svg += T(166, 124 + i * 36, t, { size: 12, fill: t === "刪除" ? "#d93025" : "#1d2327" }); if (t === "分享") a.share = [196, 120, 24]; if (t === "重新命名") a.rename = [206, 156, 32]; });
+      ["分享", "重新命名", "複製", "刪除"].forEach((t, i) => { svg += T(166, 124 + i * 36, t, { size: 12, fill: t === "刪除" ? "#d93025" : "#1d2327" }); if (t === "分享") a.share = [196, 120, 24]; if (t === "重新命名") a.rename = [206, 156, 32]; if (t === "複製") a.duplicate = [196, 192, 24]; });
       return { svg: b.svg + svg, a: { ...b.anchors, ...a } };
     },
     "gb-share": () => {
-      const b = bar("分享樂曲", { bg: "#f2f2f4", left: [["cancel", "取消"]], right: [["share", "分享", "#0a84ff"]] });
+      const b = bar("分享歌曲", { bg: "#f2f2f4", left: [["cancel", "取消"]], right: [["share", "分享", "#0a84ff"]] });
       let svg = "";
       const a = { ...b.anchors };
       ["歌曲", "鈴聲", "專案"].forEach((t, i) => { const x = 40 + i * 134; svg += R(x, 66, 116, 70, i === 0 ? "#d9f2ee" : "#f2f2f4", 10, i === 0 ? "#2bb3a3" : "") + T(x + 58, 106, t, { size: 13, anchor: "middle", weight: 700 }); if (i === 0) a.song = [x + 58, 101, 34]; });
       svg += T(40, 168, "品質", { size: 12, weight: 700 });
-      ["低品質", "中品質", "高品質", "最高品質"].forEach((t, i) => { svg += R(40, 178 + i * 32, 400, 28, "#fff", 6, "#e2e2e2") + T(54, 197 + i * 32, t, { size: 11 }) + (t === "高品質" ? T(420, 197 + i * 32, "✓", { size: 13, fill: "#0a84ff", weight: 700 }) : ""); });
-      a.quality = [90, 256, 30];
+      ["高品質", "未壓縮（WAV）"].forEach((t, i) => { svg += R(40, 178 + i * 32, 400, 28, "#fff", 6, "#e2e2e2") + T(54, 197 + i * 32, t, { size: 11 }) + (t === "高品質" ? T(420, 197 + i * 32, "✓", { size: 13, fill: "#0a84ff", weight: 700 }) : ""); if (t === "高品質") a.quality = [90, 192 + i * 32, 30]; });
       return { svg: b.svg + svg, a };
     },
     "files-save": () => {
@@ -436,6 +465,117 @@
       svg += T(240, 270, "四個檔案都看得到 → 上傳成功", { size: 13, anchor: "middle", weight: 700, fill: "#1a7f37" });
       return { svg, a: { files: [240, 132, 90] } };
     },
+    /* ===== 錄完之後：iMovie ===== */
+    "im-start": () => {
+      const b = bar("計畫案", { left: [["back", "‹"]] });
+      let svg = T(36, 80, "開始新計畫案", { size: 15, weight: 700 });
+      const a = { ...b.anchors };
+      ["魔幻影片", "分鏡腳本", "影片"].forEach((t, i) => {
+        const x = 36 + i * 142; const on = t === "影片";
+        svg += R(x, 94, 128, 116, on ? "#e6f0ff" : "#f2f2f4", 12, on ? "#0a84ff" : "") + R(x + 34, 114, 60, 44, on ? "#0a84ff" : "#c9c9cf", 6) + `<path d="M${x + 56} ${126} L${x + 74} ${136} L${x + 56} ${146} Z" fill="#fff"/>` + T(x + 64, 190, t, { size: 13, anchor: "middle", weight: on ? 700 : 400 });
+        if (on) a.new = [x + 64, 152, 52];
+      });
+      svg += T(36, 244, "計畫案", { size: 13, weight: 700, fill: "#555" }) + R(36, 254, 110, 62, "#2a3b3f", 6);
+      return { svg: b.svg + svg, a };
+    },
+    "im-settings": () => {
+      const base = imBase();
+      let svg = R(250, 56, 212, 142, "#2c2c2e", 12) + T(266, 80, "計畫案設定", { size: 13, weight: 700, fill: "#fff" });
+      ["#d9412b", "#2bb3a3", "#f2b705", "#7a6cf2"].forEach((c, i) => { svg += R(266 + i * 46, 92, 38, 38, c, 6); });
+      svg += R(262, 146, 188, 36, "#3a3a3c", 8) + T(274, 169, "主題音樂", { size: 12, fill: "#fff" }) + R(398, 152, 44, 24, "#34c759", 12) + C(430, 164, 10, "#fff");
+      return { svg: base.svg + svg, a: { ...base.a, music: [420, 164, 22] } };
+    },
+    "im-edit": () => { const b = imBase(); return { svg: b.svg, a: b.a }; },
+    "im-zoom": () => {
+      const base = imBase({ viewer: person(240, 104, 26, "#8a5a44", "#d9412b") + `<rect x="168" y="62" width="144" height="128" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/>` });
+      const z = pill(286, 60, "⊕ 縮放控制", { fill: "rgba(0,0,0,.55)", color: "#fff", size: 10 });
+      const svg = z.svg;
+      return { svg: base.svg + svg, a: { ...base.a, zoom: [z.cx, z.cy, 30], center: [240, 126, 46] } };
+    },
+    "im-cutaway": () => {
+      const base = imBase({ noSelect: true });
+      let svg = R(196, 236, 96, 18, "#e4572e", 3, "#ffd60a") + T(244, 249, "特寫", { size: 9, anchor: "middle", fill: "#fff", weight: 700 });
+      svg += R(36, 60, 150, 140, "#2c2c2e", 12, "#444");
+      const a = {};
+      ["旁跳鏡頭", "子母畫面", "分割畫面", "綠幕/藍幕"].forEach((t, i) => { svg += T(52, 88 + i * 30, t, { size: 12, fill: "#fff", weight: i === 0 ? 700 : 400 }); if (i === 0) a.cutaway = [80, 84, 30]; });
+      return { svg: base.svg + svg, a: { ...base.a, ...a, mute: base.a.audio } };
+    },
+    "im-title": () => {
+      const base = imBase({ noInspector: true, viewer: person(196, 100, 13, "#2bb3a3") + person(290, 96, 15, "#8a5a44", "#d9412b") + R(140, 172, 200, 22, "rgba(0,0,0,.6)", 3) + T(240, 187, "花帽上為什麼要插雞毛？", { size: 11, anchor: "middle", fill: "#fff", weight: 700 }) });
+      let svg = R(12, 284, 456, 44, "#1f1f22", 0) + R(12, 316, 456, 12, "#1f1f22", 12) + T(22, 304, "樣式", { size: 10, fill: "#aaa" });
+      const a = {};
+      let x = 56;
+      ["無", "標準", "字幕條", "開場", "置中"].forEach((t) => { const on = t === "字幕條"; const p = pill(x, 292, t, { fill: on ? "#ffd60a" : "#333", color: on ? "#111" : "#f2f2f2" }); svg += p.svg; if (on) a.style = [p.cx, p.cy, 24]; x += p.w + 8; });
+      svg += R(286, 60, 176, 64, "#2c2c2e", 10, "#444") + T(298, 82, "更多", { size: 10, fill: "#aaa" }) + T(298, 108, "完整剪輯片段持續時間", { size: 10, fill: "#fff" }) + R(416, 94, 38, 22, "#34c759", 11) + C(443, 105, 9, "#fff");
+      a.full = [435, 105, 20];
+      return { svg: base.svg + svg, a: { ...base.a, ...a } };
+    },
+    "im-face": () => {
+      let svg = R(12, 12, 456, 316, "#111", 12) + R(60, 30, 360, 236, "#2a3b3f", 6) + person(240, 118, 42, "#8a5a44", "#d9412b");
+      svg += R(150, 108, 180, 26, "rgba(0,0,0,.6)", 4) + T(240, 126, "字蓋住臉 ✕", { size: 12, anchor: "middle", fill: "#ff6b5e", weight: 700 }) + `<rect x="148" y="106" width="184" height="30" rx="5" fill="none" stroke="#ff3b30" stroke-width="2" stroke-dasharray="5 3"/>`;
+      svg += R(110, 232, 260, 26, "rgba(0,0,0,.6)", 4) + T(240, 250, "放在下方，不碰到臉 ✓", { size: 12, anchor: "middle", fill: "#8ee59a", weight: 700 });
+      svg += T(240, 296, "每加一句就播放檢查一次", { size: 13, anchor: "middle", fill: "#e8f3f1", weight: 700 });
+      return { svg, a: { text: [240, 245, 40], wrong: [240, 121, 40] } };
+    },
+    "im-share": () => {
+      const b = bar("計畫案", { left: [["back", "‹"]] });
+      let svg = R(36, 60, 230, 130, "#2a3b3f", 8) + person(150, 112, 16, "#8a5a44", "#d9412b") + T(36, 210, "第X組 EP1 完整版", { size: 13, weight: 700 }) + T(36, 228, "13:42", { size: 11, fill: "#888" });
+      const sh = pill(36, 246, "分享", { fill: "#0a84ff", color: "#fff", w: 70 }); svg += sh.svg;
+      svg += R(282, 56, 180, 256, "#fff", 12, "#d6d6d6") + T(296, 80, "第X組 EP1 完整版", { size: 11, weight: 700 }) + T(296, 98, "選項 ›", { size: 11, fill: "#0a84ff" });
+      svg += R(292, 110, 160, 74, "#f2f2f4", 8) + T(302, 130, "解析度", { size: 11, fill: "#666" }) + ["720p", "1080p", "4K"].map((t, i) => R(302 + i * 50, 140, 44, 32, t === "1080p" ? "#0a84ff" : "#fff", 6, "#d6d6d6") + T(324 + i * 50, 160, t, { size: 10, anchor: "middle", fill: t === "1080p" ? "#fff" : "#333", weight: 700 })).join("");
+      ["儲存影片", "儲存到檔案", "AirDrop"].forEach((t, i) => { svg += R(292, 196 + i * 36, 160, 30, "#f2f2f4", 6) + T(304, 216 + i * 36, t, { size: 11, weight: i === 0 ? 700 : 400 }); });
+      return { svg: b.svg + svg, a: { ...b.anchors, share: [sh.cx, sh.cy, 30], res: [352, 156, 34], save: [372, 211, 40] } };
+    },
+    "photos-more": () => {
+      const b = bar("", { bg: "#111", fg: "#fff", btnFill: "#333", left: [["back", "‹"]], right: [["edit", "編輯"], ["more", "⋯"]] });
+      let svg = R(12, 48, 456, 280, "#000", 0) + R(12, 316, 456, 12, "#000", 12) + R(40, 90, 300, 170, "#2a3b3f", 4) + person(190, 150, 20, "#8a5a44", "#d9412b");
+      svg += R(300, 52, 160, 120, "#2c2c2e", 12, "#444");
+      ["拷貝", "複製", "隱藏"].forEach((t, i) => { svg += T(316, 80 + i * 32, t, { size: 13, fill: "#fff", weight: t === "複製" ? 700 : 400 }); });
+      return { svg: b.svg + svg, a: { ...b.anchors, dup: [336, 108, 26] } };
+    },
+    "photos-crop916": () => {
+      const b = bar("編輯", { bg: "#111", fg: "#fff", btnFill: "#333", left: [["cancel", "取消"]], right: [["aspect", "顯示比例"], ["done", "完成", "#f2b705"]] });
+      let svg = R(12, 48, 456, 280, "#000", 0) + R(12, 316, 456, 12, "#000", 12);
+      svg += R(70, 64, 340, 190, "#2a3b3f", 2) + person(240, 128, 22, "#8a5a44", "#d9412b");
+      svg += R(70, 64, 116, 190, "rgba(0,0,0,.55)", 0) + R(294, 64, 116, 190, "rgba(0,0,0,.55)", 0);
+      svg += `<rect x="186" y="64" width="108" height="190" fill="none" stroke="#fff" stroke-width="3"/>`;
+      const a = { ...b.anchors };
+      ["原始", "自由形式", "正方形", "9:16", "16:9"].forEach((t, i) => { const on = t === "9:16"; const p = pill(78 + i * 66, 276, t, { fill: on ? "#f2b705" : "#333", color: on ? "#111" : "#eee", w: 60 }); svg += p.svg; if (on) a.ratio = [p.cx, p.cy, 32]; });
+      return { svg: b.svg + svg, a };
+    },
+    /* ===== 錄完之後：Pages 節目介紹單 ===== */
+    "pages-layout": () => {
+      const b = bar("選擇樣板", { left: [["cancel", "取消"]] });
+      let svg = R(12, 48, 130, 280, "#f6f6f7", 0) + R(12, 316, 130, 12, "#f6f6f7", 12);
+      ["基本", "報告", "書籍", "信函", "卡片", "傳單與海報"].forEach((c, i) => { svg += T(26, 76 + i * 34, c, { size: 12, weight: c === "基本" ? 700 : 400, fill: c === "基本" ? "#d9730d" : "#1d2327" }); });
+      const a = { ...b.anchors };
+      ["空白", "空白佈局", "筆記", "報告"].forEach((t, i) => {
+        const x = 164 + (i % 2) * 150; const y = 62 + Math.floor(i / 2) * 134; const on = t === "空白佈局";
+        svg += R(x, y, 84, 108, "#fff", 4, on ? "#d9730d" : "#ddd") + (on ? `<rect x="${x - 3}" y="${y - 3}" width="90" height="114" rx="6" fill="none" stroke="#d9730d" stroke-width="2.5"/>` : "");
+        if (t === "空白") for (let k = 0; k < 6; k += 1) svg += L(x + 10, y + 18 + k * 12, x + 74, y + 18 + k * 12, "#e3e3e3", 3);
+        svg += T(x + 96, y + 58, t, { size: 12, weight: on ? 700 : 400, fill: on ? "#d9730d" : "#1d2327" });
+        if (on) a.blank = [x + 42, y + 54, 48];
+      });
+      return { svg: b.svg + svg, a };
+    },
+    "pages-flyer": () => {
+      const b = bar("", { left: [["docs", "‹"], ["actions", "動作選單"]], right: [["media", "插入媒體"], ["shape", "形狀"], ["format", "格式"], ["more", "⋯"]] });
+      let svg = R(170, 56, 186, 262, "#fffaf2", 2, "#e5dccb");
+      svg += T(263, 84, "Salimpo 山海之聲", { size: 15, anchor: "middle", weight: 700 }) + T(263, 100, "EP1｜主持：第 4 組", { size: 9, anchor: "middle", fill: "#666" });
+      svg += R(186, 108, 154, 80, "#cfe3d6", 3) + `<path d="M186 176 L224 140 L256 164 L290 134 L340 172 L340 188 L186 188 Z" fill="#7fb08f"/>`;
+      svg += T(263, 204, "認識女性的 losid（族服）", { size: 9, anchor: "middle", weight: 700 });
+      ["花帽上為什麼要插雞毛？", "羽毛變黃了，還能復原嗎？", "一頂花帽要做多久？"].forEach((q, i) => { svg += C(194, 218 + i * 16, 5, "#b5523b") + T(204, 221 + i * 16, q, { size: 8 }); });
+      svg += R(186, 268, 154, 40, "#f3e6d3", 3) + T(194, 284, "族語詞：losid 族服・alofo 情人袋", { size: 8 }) + T(194, 300, "來賓：部落的阿嬤", { size: 8 });
+      return { svg: b.svg + svg, a: { ...b.anchors, photo: [263, 148, 40], text: [263, 82, 50] } };
+    },
+    "pages-out": () => {
+      const base = SCENES["pages-flyer"]();
+      let svg = R(20, 52, 140, 136, "#fff", 12, "#d6d6d6");
+      ["輸出", "傳送拷貝", "列印", "文件選項"].forEach((t, i) => { svg += T(36, 78 + i * 30, t, { size: 12, weight: i === 0 ? 700 : 400 }); });
+      svg += R(166, 58, 116, 130, "#fff", 12, "#d6d6d6");
+      ["PDF", "Word", "EPUB", "影像"].forEach((t, i) => { svg += T(182, 84 + i * 28, t, { size: 12, weight: t === "PDF" || t === "影像" ? 700 : 400 }); });
+      return { svg: base.svg + svg, a: { ...base.a, export: [52, 74, 24], pdf: [196, 80, 22], image: [196, 164, 22] } };
+    },
   };
 
   /**
@@ -467,5 +607,22 @@
       T(150, 274, sub, { size: 14, anchor: "middle", fill: "#cfe9ec" }) + `</svg>`;
   }
 
-  global.MOCK = { svg, cover, scenes: Object.keys(SCENES) };
+  /** 節目介紹單版面示意（A4 直式）：照片最大，字最少 */
+  function flyer() {
+    const P = "#b5523b";
+    let s = R(0, 0, 210, 297, "#fbf6ee", 0) + `<rect x="9" y="9" width="192" height="279" fill="none" stroke="${P}" stroke-width="0.8"/>`;
+    s += T(105, 38, "Salimpo 山海之聲", { size: 19, anchor: "middle", weight: 700, fill: "#12333a" });
+    s += T(105, 54, "EP1｜主持：第 4 組", { size: 8, anchor: "middle", fill: "#4c676d" });
+    s += R(22, 62, 166, 98, "#cfe3d6", 3) + `<path d="M22 146 L66 104 L104 132 L140 96 L188 140 L188 160 L22 160 Z" fill="#7fb08f"/>` + T(105, 92, "一張自己拍的照片", { size: 9, anchor: "middle", fill: "#245" });
+    s += T(105, 178, "認識女性的 losid（族服）", { size: 11, anchor: "middle", weight: 700, fill: "#12333a" });
+    ["花帽上為什麼要插雞毛？", "羽毛變黃了，還能復原嗎？", "一頂花帽要做多久？"].forEach((q, i) => {
+      const y = 198 + i * 17;
+      s += C(30, y - 3, 6, P) + T(30, y, String(i + 1), { size: 7, anchor: "middle", fill: "#fff", weight: 700 }) + T(42, y, q, { size: 9 });
+    });
+    s += L(22, 250, 188, 250, P, 0.8);
+    s += T(22, 264, "族語詞：losid 族服・alofo 情人袋", { size: 8 }) + T(22, 278, "來賓：部落的阿嬤", { size: 8 });
+    return `<svg class="flyer-svg" viewBox="0 0 210 297" role="img" aria-label="節目介紹單版面示意" font-family="Noto Sans TC, PingFang TC, sans-serif" style="display:block;height:430px;width:auto;margin:0 auto">${s}</svg>`;
+  }
+
+  global.MOCK = { svg, cover, flyer, scenes: Object.keys(SCENES) };
 })(window);
